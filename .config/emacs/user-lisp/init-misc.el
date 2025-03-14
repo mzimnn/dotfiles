@@ -119,11 +119,11 @@
 
 ;; Enable tab-bar-mode
 (setopt tab-bar-close-button-show nil)
-(setopt tab-bar-format
-        '(tab-bar-format-history tab-bar-format-tabs tab-bar-separator))
+(setopt tab-bar-format '(tab-bar-format-tabs tab-bar-separator))
 (setopt tab-bar-new-tab-choice #'get-scratch-buffer-create)
 (setopt tab-bar-show 1)
 (tab-bar-mode)
+(tab-bar-history-mode)
 
 ;; Shorten display of default prompt in minibuffer
 (setopt minibuffer-default-prompt-format " [%s]")
