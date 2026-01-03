@@ -22,6 +22,10 @@
   (package-refresh-contents)
   (package-install-selected-packages t))
 
+;; Enable tree-sitter modes
+(setopt treesit-auto-install-grammar 'always)
+(setopt treesit-enabled-modes '(rust-ts-mode typescript-ts-mode yaml-ts-mode))
+
 ;; TODO: can be removed after release of Emacs 31.1
 ;; Use local directory to modularize this init file
 (add-to-list 'load-path (expand-file-name "user-lisp/" user-emacs-directory))
