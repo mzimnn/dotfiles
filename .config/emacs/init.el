@@ -26,10 +26,6 @@
 (setopt treesit-auto-install-grammar 'always)
 (setopt treesit-enabled-modes '(rust-ts-mode typescript-ts-mode yaml-ts-mode))
 
-;; TODO: can be removed after release of Emacs 31.1
-;; Use local directory to modularize this init file
-(add-to-list 'load-path (expand-file-name "user-lisp/" user-emacs-directory))
-
 ;; Load own modes
 (require 'focus-mode)
 
