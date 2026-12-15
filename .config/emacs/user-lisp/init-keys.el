@@ -19,7 +19,7 @@
 (keymap-set mz/leader-map "F" #'focus-mode)
 (keymap-set mz/leader-map "j" #'mz/display-json-from-clipboard)
 (keymap-set mz/leader-map "l" #'org-store-link)
-(keymap-set mz/leader-map "L" #'dictionary-lookup-definition)
+(keymap-set mz/leader-map "L" #'dictcc)
 (keymap-set mz/leader-map "n" #'mz/temp-buffer)
 (keymap-set mz/leader-map "t" #'mz/ansi-term)
 

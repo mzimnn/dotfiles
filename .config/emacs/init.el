@@ -15,8 +15,9 @@
 ;; See: https://github.com/emacs-evil/evil/issues/1983
 (setopt package-pinned-packages '((evil . "melpa")))
 (setopt package-selected-packages
-        '( corfu csv-mode diff-hl dtrt-indent evil evil-surround hide-mode-line
-           hl-todo ledger-mode magit markdown-mode olivetti org-roam ))
+        '( corfu csv-mode dictcc diff-hl dtrt-indent evil evil-surround
+           hide-mode-line hl-todo ledger-mode magit markdown-mode olivetti
+           org-roam ))
 
 (unless (seq-every-p #'package-installed-p package-selected-packages)
   (package-refresh-contents)
