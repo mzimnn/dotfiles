@@ -13,3 +13,11 @@ repository:
 
 This creates a symbolic link for each configuration file at the proper place on
 the filesystem.
+
+** Lint project
+
+To lint the project, run the following command:
+
+#+begin_src shell
+make lint
+#+end_src
