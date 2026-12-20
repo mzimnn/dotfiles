@@ -1,8 +1,10 @@
 # -*- mode: sh; -*-
+# shellcheck shell=bash
 
 alias_if_supported () {
     if $2 >/dev/null 2>&1
     then
+        # shellcheck disable=SC2139
         alias "$1"="$2"
     fi
 }
