@@ -108,6 +108,7 @@
   (keymap-set tab-prefix-map "!" #'tab-window-detach))
 
 (with-eval-after-load 'term
+  (keymap-set term-raw-map "C-y" #'term-paste)
   (keymap-set term-raw-map "M-o" nil)
   (keymap-set term-raw-map "M-x" nil))
 
