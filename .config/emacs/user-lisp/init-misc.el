@@ -87,6 +87,9 @@
 ;; Don't ask when saving personal dictionary
 (setopt ispell-silently-savep t)
 
+;; Compress mode lines that are wider than the currently selected window
+(setopt mode-line-compact 'long)
+
 ;; Don't show warnings during native compilation
 (setopt native-comp-async-report-warnings-errors 'silent)
 
