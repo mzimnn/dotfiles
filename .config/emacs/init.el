@@ -16,8 +16,7 @@
 (setopt package-pinned-packages '((evil . "melpa")))
 (setopt package-selected-packages
         '( corfu csv-mode dictcc diff-hl dtrt-indent evil evil-surround
-           hide-mode-line hl-todo ledger-mode magit markdown-mode olivetti
-           org-roam ))
+           hl-todo ledger-mode magit markdown-mode olivetti org-roam ))
 
 (unless (seq-every-p #'package-installed-p package-selected-packages)
   (package-refresh-contents)

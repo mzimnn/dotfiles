@@ -2,12 +2,12 @@
 
 (defun focus-turn-on ()
   "Enable Focus mode."
-  (hide-mode-line-mode)
+  (mode-line-invisible-mode)
   (olivetti-mode))
 
 (defun focus-turn-off ()
   "Disable Focus mode."
-  (hide-mode-line-mode -1)
+  (mode-line-invisible-mode -1)
   (olivetti-mode -1))
 
 (define-minor-mode focus-mode
