@@ -1,3 +1,5 @@
+# shellcheck shell=bash
+
 # If not running interactively, don't do anything
 [[ $- != *i* ]] && return
 
@@ -6,6 +8,7 @@ is_installed () {
 }
 
 source_if_exists () {
+    # shellcheck source=/dev/null
     [ -f "$1" ] && source "$1"
 }
 
@@ -29,7 +32,7 @@ unset files
 # Dump terminals (e.g. Emacs shell-mode) do not support these key bindings
 if [ "$TERM" != "dumb" ]
 then
-    FZF_ALT_C_COMMAND= source_if_exists /usr/share/fzf/key-bindings.bash
+    FZF_ALT_C_COMMAND='' source_if_exists /usr/share/fzf/key-bindings.bash
 fi
 
 # Shell options
@@ -42,9 +45,10 @@ shopt -s histappend
 export EDITOR='vim'
 export MANROFFOPT='-P -c'
 export MANPAGER='less -R --color=d+g --color=u+b'
+# shellcheck disable=SC2034
 GIT_COMPLETION_IGNORE_CASE=1
 HISTCONTROL=ignoreboth
-HISTIGNORE=exit
+HISTIGNORE='exit'
 HISTSIZE=10000
 PROMPT_COMMAND="history -a;$PROMPT_COMMAND"
 
@@ -69,6 +73,7 @@ then
     fi
 fi
 
+# shellcheck disable=SC2046
 # Set LS_COLORS using `dircolors`
 is_installed dircolors && eval $(dircolors -b)
 
