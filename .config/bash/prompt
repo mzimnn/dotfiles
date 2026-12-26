@@ -59,7 +59,7 @@ PS1+="\[$COLOR_RESET\]:"
 PS1+="\[$COLOR_BOLD_YELLOW\]\w"
 PS1+="\[$COLOR_BOLD_CYAN\]$branch"
 PS1+="\[$COLOR_BOLD_BLUE\]\$(get_proxy)"
-PS1+="\[\$(get_exit_status_color)\]\n\$"
+PS1+="\[\$(get_exit_status_color)\]\n\\$"
 PS1+="\[$COLOR_RESET\] "
 
 unset get_user_color
