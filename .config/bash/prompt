@@ -1,4 +1,5 @@
 # -*- mode: sh; -*-
+# shellcheck shell=bash
 
 # Set bash prompt (PS1)
 COLOR_RESET='\033[0m'
@@ -30,9 +31,9 @@ get_proxy () {
 get_exit_status_color () {
     if [ "$?" -eq 0 ]
     then
-        printf "$COLOR_BOLD_GREEN"
+        printf '%b' "$COLOR_BOLD_GREEN"
     else
-        printf "$COLOR_BOLD_RED"
+        printf '%b' "$COLOR_BOLD_RED"
     fi
 }
 
@@ -42,13 +43,13 @@ word_to_int () {
 
 word_to_color () {
     local MAX_COLOR_CODE=232 # excluded
-    local color_value="$(($(word_to_int "$1") % $MAX_COLOR_CODE))";
-    echo "\[\033[38;5;${color_value}m\]"
+    local color_value="$(($(word_to_int "$1") % MAX_COLOR_CODE))";
+    printf '%s' "\[\033[38;5;${color_value}m\]"
 }
 
 if [ "$(type -t __git_ps1)" = 'function' ]
 then
-    branch='$(__git_ps1 " (%s)")'
+    branch="\$(__git_ps1 ' (%s)')"
 fi
 
 PS1="$(get_user_color)\u"
