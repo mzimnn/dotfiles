@@ -8,6 +8,8 @@
 
 ;; Do not collapse inline diff while editing commit messages
 (delete #'git-commit-collapse-diff git-commit-setup-hook)
+;; Do not support ChangeLog entries to avoid problems with `fill-paragraph'
+(delete #'git-commit-setup-changelog-support git-commit-setup-hook)
 
 (defun mz/configure-git-commit-mode ()
   "Configure `git-commit-mode'."
