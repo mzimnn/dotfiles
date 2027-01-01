@@ -1,6 +1,8 @@
-.PHONY: lint
+.PHONY: lint shellcheck
 
-lint:
+lint: shellcheck
+
+shellcheck:
 	shellcheck install.sh \
 				.config/bash/aliases \
 				.config/bash/prompt \
