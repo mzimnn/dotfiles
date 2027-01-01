@@ -1,5 +1,7 @@
 ;; -*- lexical-binding: t; -*-
 
+(declare-function calendar-mark-today "calendar" ())
+
 ;; Add aliases
 (defalias 'cal #'calendar)
 

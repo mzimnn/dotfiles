@@ -3,6 +3,7 @@
 # Files which should not be symlinked
 IGNORED_FILES=(
     .github/workflows/main.yml
+    .gitignore
     install.sh
     Makefile
     README.org

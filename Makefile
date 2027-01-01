@@ -1,6 +1,24 @@
-.PHONY: lint shellcheck
+.PHONY: emacs-compile emacs-install-packages lint shellcheck
 
-lint: shellcheck
+elisp_files := $(shell find . -type f -name '*.el' \
+					-not -name 'init.el' \
+					-not -name 'init-eww.el' \
+					-not -name 'init-git.el' \
+					-not -name 'init-keys.el' \
+					-not -name 'init-misc.el' \
+					-not -name 'init-utils.el' \
+					-not -name 'init-visual.el')
+
+lint: emacs-compile shellcheck
+
+emacs-install-packages:
+	emacs -Q --batch --script .config/emacs/user-lisp/init-package.el
+
+emacs-compile: emacs-install-packages
+	emacs -Q --batch \
+		-f package-initialize \
+		--eval '(setopt byte-compile-error-on-warn t)' \
+		-f batch-byte-compile $(elisp_files)
 
 shellcheck:
 	shellcheck install.sh \
