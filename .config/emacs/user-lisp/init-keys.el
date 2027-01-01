@@ -99,6 +99,10 @@
 (with-eval-after-load 'profiler
   (keymap-set profiler-report-mode-map "RET" #'profiler-report-find-entry))
 
+(with-eval-after-load 'project
+  (keymap-set project-prefix-map "c" #'project-recompile)
+  (keymap-set project-prefix-map "C" #'project-compile))
+
 (with-eval-after-load 'sgml-mode
   (keymap-set html-mode-map "C-c M-o" facemenu-keymap)
   ;; Use globally bound command instead of local one
