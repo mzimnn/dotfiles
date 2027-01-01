@@ -1,5 +1,8 @@
 ;; -*- lexical-binding: t; -*-
 
+(declare-function project-root "project" (project))
+(declare-function term-handle-exit "term" (process-name msg))
+
 (defun mz/ansi-term (&optional arg)
   "Start a terminal-emulator using bash.
 
@@ -18,14 +21,14 @@ the existing term buffer."
 
 ;; TODO: Generalize this function: It should be a higher order function which
 ;; excepts just MODES and returns an appropriate function.
-(defun mz/derived-term-mode-p (buffer-name action)
+(defun mz/derived-term-mode-p (buffer-name _action)
   "Return non-nil if major mode of BUFFER-OR-NAME is derived from `term-mode'.
 
 This function can be used as a condition in
 `display-buffer-alist'. The parameter ACTION is ignored."
   (buffer-match-p `(derived-mode . term-mode) buffer-name))
 
-(defun mz/term-handle-exit (process-name msg)
+(defun mz/term-handle-exit (_process-name _msg)
   "Kill the current buffer and delete its window.
 
 It can be used to advice `term-handle-exit'."
