@@ -1,4 +1,4 @@
-.PHONY: emacs-compile emacs-install-packages lint shellcheck
+.PHONY: emacs-check-declare emacs-compile emacs-install-packages lint shellcheck
 
 elisp_files := $(shell find . -type f -name '*.el' \
 					-not -name 'init.el' \
@@ -9,10 +9,15 @@ elisp_files := $(shell find . -type f -name '*.el' \
 					-not -name 'init-utils.el' \
 					-not -name 'init-visual.el')
 
-lint: emacs-compile shellcheck
+lint: emacs-check-declare emacs-compile shellcheck
 
 emacs-install-packages:
 	emacs -Q --batch --script .config/emacs/user-lisp/init-package.el
+
+emacs-check-declare: emacs-install-packages
+	emacs -Q --batch \
+		-f package-initialize \
+		--eval '(when (check-declare-directory ".config/emacs/") (kill-emacs 1))'
 
 emacs-compile: emacs-install-packages
 	emacs -Q --batch \
